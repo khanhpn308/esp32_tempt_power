@@ -1,0 +1,74 @@
+menu "Modbus Master (RS485)"
+
+config MB_UART_PORT_NUM
+    int "UART port dùng cho Modbus"
+    range 0 2
+    default 2
+
+config MB_UART_TXD
+    int "GPIO TX Modbus"
+    range 0 48
+    default 17
+
+config MB_UART_RXD
+    int "GPIO RX Modbus"
+    range 0 48
+    default 16
+
+config MB_UART_RTS
+    int "GPIO RTS/DE Modbus"
+    range 0 48
+    default 4
+
+config MB_UART_BAUD_RATE
+    int "Baudrate Modbus"
+    default 9600
+
+menu "Slave 1 Sampling Intervals (Power Meter)"
+
+config MB_SLAVE1_GROUP1_INTERVAL_MS
+    int "Nhóm 1: Điện áp & Dòng điện (U_A/B/C, I_A/B/C) - milliseconds"
+    range 500 60000
+    default 1000
+    help
+        Thời gian lấy mẫu cho nhóm điện áp và dòng điện 3 pha.
+        Đơn vị: milliseconds. Khuyến nghị: 500-2000ms.
+
+config MB_SLAVE1_GROUP2_INTERVAL_MS
+    int "Nhóm 2: Công suất (P_TOT/A/B/C, Q_TOT/A/B/C) - milliseconds"
+    range 500 60000
+    default 2000
+    help
+        Thời gian lấy mẫu cho nhóm công suất tác dụng và phản kháng.
+        Đơn vị: milliseconds. Khuyến nghị: 1000-5000ms.
+
+config MB_SLAVE1_GROUP3_INTERVAL_MS
+    int "Nhóm 3: Hệ số công suất & Tần số (PF_A/B/C, Freq) - milliseconds"
+    range 500 60000
+    default 2000
+    help
+        Thời gian lấy mẫu cho nhóm hệ số công suất và tần số.
+        Đơn vị: milliseconds. Khuyến nghị: 1000-5000ms.
+
+config MB_SLAVE1_GROUP4_INTERVAL_MS
+    int "Nhóm 4: Năng lượng (E_active_total, E_reactive_total) - milliseconds"
+    range 500 60000
+    default 10000
+    help
+        Thời gian lấy mẫu cho nhóm năng lượng tổng.
+        Đơn vị: milliseconds. Khuyến nghị: 5000-30000ms (đọc ít hơn vì tích lũy).
+
+endmenu
+
+config MB_SLAVE2_SAMPLE_INTERVAL_MS
+    int "Thời gian lấy mẫu Slave 2 (Temperature) - milliseconds"
+    range 500 60000
+    default 10000
+    help
+        Khoảng thời gian giữa các lần đọc dữ liệu từ Slave 2 (Temperature Controller).
+        Đơn vị: milliseconds. Tối thiểu 500ms, tối đa 60000ms.
+        
+        Slave 2 chỉ đọc 1 thông số (nhiệt độ) nên có thể set thấp hơn Slave 1.
+        Khuyến nghị: >= 1000ms
+
+endmenu

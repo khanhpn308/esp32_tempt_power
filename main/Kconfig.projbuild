@@ -1,0 +1,52 @@
+menu "Main configuration"
+
+config WIFI_SSID
+    string "WiFi SSID"
+    default "YOUR_WIFI"
+
+config WIFI_PASS
+    string "WiFi Password"
+    default "12345678"
+
+config LED_WIFI_GPIO
+    int "LED GPIO khi có WiFi"
+    range -1 48
+    default 2
+    help
+        GPIO pin để điều khiển LED khi WiFi kết nối thành công.
+        Set -1 để disable LED này.
+
+config LED_ESP32_NODE_GPIO
+    int "LED GPIO khi giao tiếp được với ESP32 node"
+    range -1 48
+    default -1
+    help
+        GPIO pin để điều khiển LED khi giao tiếp được với ESP32 node qua UDP.
+        Set -1 để disable LED này.
+
+config LED_MODBUS_READING_GPIO
+    int "LED GPIO khi đọc được các thông số Modbus"
+    range -1 48
+    default -1
+    help
+        GPIO pin để điều khiển LED khi đọc được các thông số Modbus thành công.
+        Set -1 để disable LED này.
+
+config MODBUS_ENABLE_SWITCH_GPIO
+    int "GPIO Switch để bật/tắt đọc Modbus"
+    range -1 48
+    default -1
+    help
+        GPIO pin để điều khiển việc đọc Modbus.
+        Khi GPIO = HIGH (hoặc LOW tùy config), Modbus sẽ được đọc.
+        Khi GPIO = LOW (hoặc HIGH), Modbus sẽ dừng đọc.
+        Set -1 để luôn bật đọc Modbus (không dùng switch).
+
+config MODBUS_SWITCH_ACTIVE_HIGH
+    bool "Switch active HIGH (HIGH = bật Modbus)"
+    default y
+    help
+        Nếu bật: GPIO HIGH = bật Modbus, GPIO LOW = tắt Modbus.
+        Nếu tắt: GPIO LOW = bật Modbus, GPIO HIGH = tắt Modbus.
+
+endmenu
